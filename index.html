@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Govipola B2B - Sri Lankan Agricultural Wholesale Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        agri: {
+                            light: '#f0fdf4',
+                            primary: '#16a34a',
+                            dark: '#14532d',
+                            accent: '#eab308'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .ticker-wrap { overflow: hidden; width: 100%; }
+        .ticker-content { display: inline-block; white-space: nowrap; animation: ticker 30s linear infinite; }
+        .ticker-content:hover { animation-play-state: paused; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <div class="bg-agri-dark text-white text-sm py-2.5 border-b border-emerald-800 ticker-wrap sticky top-0 z-50">
+        <div class="ticker-content flex items-center gap-12">
+            <span><i class="fa-solid fa-circle-nodes text-agri-accent mr-2"></i><strong>Ada Dambulla Mila:</strong> Carrots (1kg): LKR 280.00 <i class="fa-solid fa-arrow-trend-up text-emerald-400 ml-1"></i></span>
+            <span>Leeks (1kg): LKR 190.00 <i class="fa-solid fa-arrow-trend-down text-rose-400 ml-1"></i></span>
+            <span>Potato (Local 1kg): LKR 310.00 <i class="fa-solid fa-minus text-gray-400 ml-1"></i></span>
+            <span>Green Chilli (1kg): LKR 540.00 <i class="fa-solid fa-arrow-trend-up text-emerald-400 ml-1"></i></span>
+            <span>Big Onion (Local): LKR 240.00 <i class="fa-solid fa-arrow-trend-up text-emerald-400 ml-1"></i></span>
+            
+            <span><i class="fa-solid fa-circle-nodes text-agri-accent mr-2"></i><strong>Ada Dambulla Mila:</strong> Carrots (1kg): LKR 280.00 <i class="fa-solid fa-arrow-trend-up text-emerald-400 ml-1"></i></span>
+            <span>Leeks (1kg): LKR 190.00 <i class="fa-solid fa-arrow-trend-down text-rose-400 ml-1"></i></span>
+            <span>Potato (Local 1kg): LKR 310.00 <i class="fa-solid fa-minus text-gray-400 ml-1"></i></span>
+            <span>Green Chilli (1kg): LKR 540.00 <i class="fa-solid fa-arrow-trend-up text-emerald-400 ml-1"></i></span>
+            <span>Big Onion (Local): LKR 240.00 <i class="fa-solid fa-arrow-trend-up text-emerald-400 ml-1"></i></span>
+        </div>
+    </div>
+
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-[40px] z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchPage('home')">
+                <div class="bg-agri-primary text-white p-2.5 rounded-xl shadow-md shadow-emerald-200">
+                    <i class="fa-solid fa-wheat-awn text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold text-gray-900 tracking-tight">Govi<span class="text-agri-primary">Pola</span></span>
+                    <span class="block text-[10px] font-semibold text-gray-400 tracking-wider uppercase">B2B Wholesale</span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8">
+                <button onclick="switchPage('home')" class="nav-link text-agri-primary font-semibold transition-colors duration-200" id="nav-home">Home</button>
+                <button onclick="switchPage('marketplace')" class="nav-link text-gray-600 hover:text-agri-primary font-medium transition-colors duration-200" id="nav-marketplace">Marketplace</button>
+                <button onclick="switchPage('analytics')" class="nav-link text-gray-600 hover:text-agri-primary font-medium transition-colors duration-200" id="nav-analytics">Price Analytics</button>
+                <button onclick="switchPage('about')" class="nav-link text-gray-600 hover:text-agri-primary font-medium transition-colors duration-200" id="nav-about">About Us</button>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-4">
+                <button onclick="openModal('auth-modal')" class="text-gray-700 hover:text-agri-primary font-medium transition-colors">Sign In</button>
+                <button onclick="openModal('order-modal')" class="bg-agri-primary hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 shadow-lg shadow-emerald-100 flex items-center gap-2 transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-plus-circle"></i> Post Bulk Request
+                </button>
+            </div>
+
+            <button class="md:hidden text-gray-600 text-2xl focus:outline-none" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-bars" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-3 shadow-inner">
+            <button onclick="switchPage('home'); toggleMobileMenu()" class="block w-full text-left py-2 text-agri-primary font-semibold">Home</button>
+            <button onclick="switchPage('marketplace'); toggleMobileMenu()" class="block w-full text-left py-2 text-gray-600 font-medium">Marketplace</button>
+            <button onclick="switchPage('analytics'); toggleMobileMenu()" class="block w-full text-left py-2 text-gray-600 font-medium">Price Analytics</button>
+            <button onclick="switchPage('about'); toggleMobileMenu()" class="block w-full text-left py-2 text-gray-600 font-medium">About Us</button>
+            <div class="pt-3 border-t border-gray-100 flex flex-col gap-2">
+                <button onclick="openModal('auth-modal')" class="py-2.5 text-center font-medium border border-gray-200 rounded-xl">Sign In</button>
+                <button onclick="openModal('order-modal')" class="py-2.5 text-center font-medium bg-agri-primary text-white rounded-xl">Post Bulk Request</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="page-home" class="page-section">
+        <section class="relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white py-24 px-4 overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+                <div class="space-y-6 text-center md:text-left">
+                    <span class="bg-emerald-800/60 text-agri-accent border border-emerald-700 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider inline-block">Direct From Sri Lankan Farms</span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none text-white">
+                        Lankāvē Lokuම B2B <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-300">Agri Marketplace</span> එක.
+                    </h1>
+                    <p class="text-emerald-100 text-base sm:text-lg max-w-xl mx-auto md:mx-0">
+                        Connect directly with regional farmers, wholesale buyers, and distributors. Cut middlemen margins, get real-time wholesale pricing daily.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4 pt-2">
+                        <button onclick="switchPage('marketplace')" class="bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-8 py-4 rounded-xl transition-all shadow-xl shadow-emerald-900/30 text-center flex items-center justify-center gap-3">
+                            Explore Marketplace <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button onclick="switchPage('analytics')" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-4 rounded-xl transition-all border border-white/20 text-center">
+                            View Daily Price Charts
+                        </button>
+                    </div>
+                </div>
+                <div class="relative flex justify-center">
+                    <div class="w-72 h-72 sm:w-96 sm:h-96 rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?auto=format&fit=crop&w=800&q=80" alt="Sri Lankan Agriculture Logistics" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white text-gray-900 p-4 rounded-2xl shadow-xl hidden sm:flex items-center gap-3 border border-gray-100">
+                        <div class="bg-emerald-100 text-emerald-600 p-3 rounded-xl"><i class="fa-solid fa-circle-check text-xl"></i></div>
+                        <div>
+                            <span class="block text-2xl font-bold text-gray-900">100% Verified</span>
+                            <span class="text-xs text-gray-400 font-medium">Registered Wholesale Traders</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-extrabold text-gray-900">Niyaritha Product Categories</h2>
+                <p class="text-gray-500 mt-2">Thoga miladi gatha haki pramukha govi nishpathana varga.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div onclick="filterCategory('Vegetables')" class="bg-white border border-gray-200 p-6 rounded-2xl text-center shadow-sm hover:shadow-md hover:border-emerald-300 transition-all cursor-pointer group">
+                    <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto text-2xl mb-4 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-carrot"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg">Vegetables</h3>
+                    <p class="text-xs text-gray-400 mt-1">Upcountry & Low country</p>
+                </div>
+                <div onclick="filterCategory('Fruits')" class="bg-white border border-gray-200 p-6 rounded-2xl text-center shadow-sm hover:shadow-md hover:border-emerald-300 transition-all cursor-pointer group">
+                    <div class="w-16 h-16 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center mx-auto text-2xl mb-4 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-lemon"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg">Fruits</h3>
+                    <p class="text-xs text-gray-400 mt-1">Fresh Island Pickings</p>
+                </div>
+                <div onclick="filterCategory('Spices')" class="bg-white border border-gray-200 p-6 rounded-2xl text-center shadow-sm hover:shadow-md hover:border-emerald-300 transition-all cursor-pointer group">
+                    <div class="w-16 h-16 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center mx-auto text-2xl mb-4 group-hover:bg-orange-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-pepper-hot"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg">Spices</h3>
+                    <p class="text-xs text-gray-400 mt-1">Export Quality Spices</p>
+                </div>
+                <div onclick="filterCategory('Grains')" class="bg-white border border-gray-200 p-6 rounded-2xl text-center shadow-sm hover:shadow-md hover:border-emerald-300 transition-all cursor-pointer group">
+                    <div class="w-16 h-16 bg-yellow-50 text-yellow-600 rounded-2xl flex items-center justify-center mx-auto text-2xl mb-4 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg">Grains & Rice</h3>
+                    <p class="text-xs text-gray-400 mt-1">Traditional Organic Varieties</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="page-marketplace" class="page-section hidden">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="relative w-full md:w-96">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-gray-400"></i>
+                    <input type="text" id="market-search" onkeyup="searchMarketplace()" placeholder="Search vegetables, fruits, crops..." class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-agri-primary focus:bg-white transition-all text-sm">
+                </div>
+                <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
+                    <button onclick="filterCategory('All')" class="category-btn px-4 py-2 bg-agri-primary text-white font-medium text-sm rounded-xl transition-all">All Listings</button>
+                    <button onclick="filterCategory('Vegetables')" class="category-btn px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium text-sm rounded-xl transition-all">Vegetables</button>
+                    <button onclick="filterCategory('Fruits')" class="category-btn px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium text-sm rounded-xl transition-all">Fruits</button>
+                    <button onclick="filterCategory('Spices')" class="category-btn px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium text-sm rounded-xl transition-all">Spices</button>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="listings-grid">
+                <div class="listing-card bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300" data-category="Vegetables" data-title="Keppetipola Potato Bulk">
+                    <div class="relative h-48 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80" alt="Potatoes" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-md">Available</span>
+                    </div>
+                    <div class="p-5 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-semibold text-emerald-600 tracking-wider uppercase">Vegetables</span>
+                                <h3 class="text-lg font-bold text-gray-900 mt-0.5">Keppetipola A-Grade Potato</h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xl font-extrabold text-agri-primary">LKR 295</span>
+                                <span class="text-xs text-gray-400 font-medium">per KG (Wholesale)</span>
+                            </div>
+                        </div>
+                        <div class="border-t border-b border-gray-100 py-3 text-sm grid grid-cols-2 gap-2 text-gray-600">
+                            <div><i class="fa-solid fa-weight-hanging text-gray-400 mr-2"></i>Min Order: <b>500 KG</b></div>
+                            <div><i class="fa-solid fa-location-dot text-gray-400 mr-2"></i>Nuwara Eliya</div>
+                            <div><i class="fa-solid fa-truck-ramp-box text-gray-400 mr-2"></i>Supply: <b>5 Tons</b></div>
+                            <div><i class="fa-solid fa-user-check text-gray-400 mr-2"></i>Verified Farmer</div>
+                        </div>
+                        <button onclick="openModal('order-modal')" class="w-full py-3 bg-gray-900 hover:bg-agri-primary text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Contact Wholesale Supplier
+                        </button>
+                    </div>
+                </div>
+
+                <div class="listing-card bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300" data-category="Fruits" data-title="Embilipitiya Sour Banana">
+                    <div class="relative h-48 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80" alt="Banana" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-md">Available</span>
+                    </div>
+                    <div class="p-5 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-semibold text-amber-500 tracking-wider uppercase">Fruits</span>
+                                <h3 class="text-lg font-bold text-gray-900 mt-0.5">Embilipitiya Sour Banana</h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xl font-extrabold text-agri-primary">LKR 160</span>
+                                <span class="text-xs text-gray-400 font-medium">per KG (Wholesale)</span>
+                            </div>
+                        </div>
+                        <div class="border-t border-b border-gray-100 py-3 text-sm grid grid-cols-2 gap-2 text-gray-600">
+                            <div><i class="fa-solid fa-weight-hanging text-gray-400 mr-2"></i>Min Order: <b>200 KG</b></div>
+                            <div><i class="fa-solid fa-location-dot text-gray-400 mr-2"></i>Embilipitiya</div>
+                            <div><i class="fa-solid fa-truck-ramp-box text-gray-400 mr-2"></i>Supply: <b>2 Tons</b></div>
+                            <div><i class="fa-solid fa-user-check text-gray-400 mr-2"></i>Distributor</div>
+                        </div>
+                        <button onclick="openModal('order-modal')" class="w-full py-3 bg-gray-900 hover:bg-agri-primary text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Contact Wholesale Supplier
+                        </button>
+                    </div>
+                </div>
+
+                <div class="listing-card bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300" data-category="Spices" data-title="Matale Black Pepper">
+                    <div class="relative h-48 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=600&q=80" alt="Black Pepper" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-md">Available</span>
+                    </div>
+                    <div class="p-5 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-semibold text-orange-600 tracking-wider uppercase">Spices</span>
+                                <h3 class="text-lg font-bold text-gray-900 mt-0.5">Matale Organic Black Pepper</h3>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xl font-extrabold text-agri-primary">LKR 1,850</span>
+                                <span class="text-xs text-gray-400 font-medium">per KG (Wholesale)</span>
+                            </div>
+                        </div>
+                        <div class="border-t border-b border-gray-100 py-3 text-sm grid grid-cols-2 gap-2 text-gray-600">
+                            <div><i class="fa-solid fa-weight-hanging text-gray-400 mr-2"></i>Min Order: <b>25 KG</b></div>
+                            <div><i class="fa-solid fa-location-dot text-gray-400 mr-2"></i>Matale District</div>
+                            <div><i class="fa-solid fa-truck-ramp-box text-gray-400 mr-2"></i>Supply: <b>750 KG</b></div>
+                            <div><i class="fa-solid fa-user-check text-gray-400 mr-2"></i>Registered Estate</div>
+                        </div>
+                        <button onclick="openModal('order-modal')" class="w-full py-3 bg-gray-900 hover:bg-agri-primary text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Contact Wholesale Supplier
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="page-analytics" class="page-section hidden">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2"><i class="fa-solid fa-chart-line text-emerald-600 mr-2"></i> Market Economic Price Distribution</h2>
+                <p class="text-sm text-gray-500 mb-6">Real-time dynamic data trends gathered from economic centers across the country.</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-200 text-gray-400 text-xs font-bold uppercase tracking-wider">
+                                <th class="p-4">Crop Name</th>
+                                <th class="p-4">Economic Center</th>
+                                <th class="p-4">Wholesale Price (1KG)</th>
+                                <th class="p-4">Weekly Trend</th>
+                                <th class="p-4">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y divide-gray-100 font-medium text-gray-700">
+                            <tr>
+                                <td class="p-4 flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Upcountry Carrot</td>
+                                <td class="p-4">Dambulla</td>
+                                <td class="p-4 font-bold text-gray-900">LKR 280.00</td>
+                                <td class="p-4 text-emerald-600"><i class="fa-solid fa-circle-arrow-up mr-1"></i> +4.2%</td>
+                                <td class="p-4"><span class="bg-emerald-50 text-emerald-700 text-[11px] font-bold px-2 py-1 rounded-md uppercase">High Demand</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Jaffna Beetroot</td>
+                                <td class="p-4">Meegoda</td>
+                                <td class="p-4 font-bold text-gray-900">LKR 340.00</td>
+                                <td class="p-4 text-rose-500"><i class="fa-solid fa-circle-arrow-down mr-1"></i> -2.1%</td>
+                                <td class="p-4"><span class="bg-amber-50 text-amber-700 text-[11px] font-bold px-2 py-1 rounded-md uppercase">Stable</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span> Green Chilli</td>
+                                <td class="p-4">Manning Market</td>
+                                <td class="p-4 font-bold text-gray-900">LKR 540.00</td>
+                                <td class="p-4 text-emerald-600"><i class="fa-solid fa-circle-arrow-up mr-1"></i> +12.4%</td>
+                                <td class="p-4"><span class="bg-rose-50 text-rose-700 text-[11px] font-bold px-2 py-1 rounded-md uppercase">Shortage Supply</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="page-about" class="page-section hidden">
+        <section class="max-w-4xl mx-auto px-4 py-16 text-center space-y-8">
+            <div class="bg-emerald-50 text-emerald-600 w-20 h-20 rounded-3xl flex items-center justify-center text-4xl mx-auto shadow-inner">
+                <i class="fa-solid fa-handshake-angle"></i>
+            </div>
+            <h2 class="text-4xl font-extrabold text-gray-900 tracking-tight">Our Mission & Ecosystem Architecture</h2>
+            <p class="text-gray-600 leading-relaxed text-lg max-w-2xl mx-auto">
+                GoviPola B2B resolves complex supply chain distribution delays by introducing modern technology interfaces to Sri Lankan farmers. We provide seamless communication channels directly linking farmers to modern retail businesses.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-6 text-left pt-6">
+                <div class="p-5 border border-gray-200 bg-white rounded-2xl shadow-sm">
+                    <h4 class="font-bold text-gray-900 text-base"><i class="fa-solid fa-shield text-emerald-600 mr-2"></i> Verified Security</h4>
+                    <p class="text-xs text-gray-400 mt-2">All traders go through multi-step corporate business registration tracking protocols.</p>
+                </div>
+                <div class="p-5 border border-gray-200 bg-white rounded-2xl shadow-sm">
+                    <h4 class="font-bold text-gray-900 text-base"><i class="fa-solid fa-arrow-trend-up text-emerald-600 mr-2"></i> True Transparency</h4>
+                    <p class="text-xs text-gray-400 mt-2">Real daily pricing information metrics directly sourced with minimal data delay constraints.</p>
+                </div>
+                <div class="p-5 border border-gray-200 bg-white rounded-2xl shadow-sm">
+                    <h4 class="font-bold text-gray-900 text-base"><i class="fa-solid fa-truck-moving text-emerald-600 mr-2"></i> Flexible Logistics</h4>
+                    <p class="text-xs text-gray-400 mt-2">Integrated shipping allocation partners across key provincial distribution junctions.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 border-t border-gray-800 py-12 px-4 mt-24">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
+            <div class="flex items-center gap-3">
+                <span class="text-white text-lg font-extrabold tracking-tight">Govi<span class="text-agri-primary">Pola</span> B2B</span>
+            </div>
+            <p>© 2026 GoviPola Platform Systems Inc. Built with absolute modern frontend styling engineering rules.</p>
+        </div>
+    </footer>
+
+    <div id="auth-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl relative transform scale-95 transition-transform duration-300">
+            <button onclick="closeModal('auth-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-2xl font-extrabold text-gray-900 mb-2">Welcome Back</h3>
+            <p class="text-sm text-gray-400 mb-6">Log in to your wholesale profile interface.</p>
+            <form onsubmit="event.preventDefault(); alert('Login submitted mock verification.'); closeModal('auth-modal');" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Phone Number / Username</label>
+                    <input type="text" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-agri-primary">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Security Pin / Password</label>
+                    <input type="password" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-agri-primary">
+                </div>
+                <button type="submit" class="w-full py-3 bg-agri-primary hover:bg-emerald-700 text-white font-bold rounded-xl transition-colors text-sm">Access Secure Core Terminal</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="order-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl p-8 max-w-lg w-full mx-4 shadow-2xl relative transform scale-95 transition-transform duration-300">
+            <button onclick="closeModal('order-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-2xl font-extrabold text-gray-900 mb-2">Request Wholesale Allocation Quotation</h3>
+            <p class="text-sm text-gray-400 mb-6">Send secure query directly to verified vendor networks.</p>
+            <form onsubmit="event.preventDefault(); alert('Request dispatched successfully.'); closeModal('order-modal');" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Crop/Product Type</label>
+                        <input type="text" required placeholder="e.g. Potatoes" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-agri-primary">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Target Volume (KG)</label>
+                        <input type="number" required placeholder="e.g. 1000" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-agri-primary">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Your Delivery Destination</label>
+                    <input type="text" required placeholder="e.g. Colombo Warehouse" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-agri-primary">
+                </div>
+                <button type="submit" class="w-full py-3 bg-gray-900 hover:bg-agri-primary text-white font-bold rounded-xl transition-colors text-sm">Dispatch RFQ To Network</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Multi-page routing controller
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            const targetPage = document.getElementById('page-' + pageId);
+            if(targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-agri-primary', 'font-semibold');
+                link.classList.add('text-gray-600', 'font-medium');
+            });
+
+            const activeNav = document.getElementById('nav-' + pageId);
+            if(activeNav) {
+                activeNav.classList.add('text-agri-primary', 'font-semibold');
+                activeNav.classList.remove('text-gray-600', 'font-medium');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Marketplace query search logic
+        function searchMarketplace() {
+            const query = document.getElementById('market-search').value.toLowerCase();
+            document.querySelectorAll('.listing-card').forEach(card => {
+                const title = card.getAttribute('data-title').toLowerCase();
+                if(title.includes(query)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // Category filter logic
+        function filterCategory(categoryName) {
+            switchPage('marketplace');
+            document.querySelectorAll('.listing-card').forEach(card => {
+                if(categoryName === 'All' || card.getAttribute('data-category') === categoryName) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // Modal triggers
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('opacity-0');
+            modal.querySelector('div').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Mobile responsive menu handler
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if(menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+    </script>
+</body>
+</html>
